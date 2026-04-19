@@ -23,7 +23,7 @@ function UserList() {
 
   useEffect(() => {
     // Gọi backend API GET /user/list
-    fetchModel("http://localhost:8081/user/list")
+    fetchModel("/user/list")
       .then(({ data }) => {
         setUsers(data);
         setLoading(false);

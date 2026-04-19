@@ -19,7 +19,7 @@ function UserDetail() {
     setError(null);
 
     // Gọi backend API GET /user/:id
-    fetchModel(`http://localhost:8081/user/${userId}`)
+    fetchModel(`/user/${userId}`)
       .then(({ data }) => {
         setUser(data);
         setLoading(false);

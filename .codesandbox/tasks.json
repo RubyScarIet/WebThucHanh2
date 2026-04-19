@@ -1,25 +1,30 @@
 {
-  // These tasks will run in order when initializing your CodeSandbox project.
   "setupTasks": [
     {
-      "name": "Install Dependencies",
-      "command": "yarn install"
+      "name": "Install Backend Dependencies",
+      "command": "npm install"
+    },
+    {
+      "name": "Install Frontend Dependencies",
+      "command": "cd client && npm install"
+    },
+    {
+      "name": "Build Frontend",
+      "command": "cd client && npm run build"
     }
   ],
-
-  // These tasks can be run from CodeSandbox. Running one will open a log in the app.
   "tasks": {
     "start": {
-      "name": "start",
-      "command": "yarn start",
+      "name": "Start Server (Backend + Frontend)",
+      "command": "npm start",
       "runAtStart": true,
       "preview": {
         "port": 8081
       }
     },
-    "install": {
-      "name": "install dependencies",
-      "command": "yarn install"
+    "load-db": {
+      "name": "Load Database (run once)",
+      "command": "npm run load-db"
     }
   }
 }

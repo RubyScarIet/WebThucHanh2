@@ -1,4 +1,5 @@
 const express = require("express");
+const path = require("path");
 const app = express();
 const cors = require("cors");
 const dbConnect = require("./db/dbConnect");
@@ -17,10 +18,16 @@ app.use(express.json());
 app.use("/user", UserRouter);
 app.use("/", PhotoRouter);
 
-app.get("/", (request, response) => {
-  response.send({ message: "Hello from photo-sharing app API!" });
+// Serve React frontend build (cho CodeSandbox và production)
+const clientBuildPath = path.join(__dirname, "client", "build");
+app.use(express.static(clientBuildPath));
+
+// Mọi route không phải API → trả về React app
+app.get("*", (req, res) => {
+  res.sendFile(path.join(clientBuildPath, "index.html"));
 });
 
-app.listen(8081, () => {
-  console.log("server listening on port 8081");
+const PORT = process.env.PORT || 8081;
+app.listen(PORT, () => {
+  console.log(`Server listening on port ${PORT}`);
 });

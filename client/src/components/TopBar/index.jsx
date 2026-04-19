@@ -15,7 +15,7 @@ function TopBar() {
       return;
     }
     // Fetch user info từ backend để hiển thị tên trên TopBar
-    fetchModel(`http://localhost:8081/user/${userId}`)
+    fetchModel(`/user/${userId}`)
       .then(({ data }) => {
         const userName = `${data.first_name} ${data.last_name}`;
         setTitle(location.pathname.includes("photos") ? `Photos of ${userName}` : userName);

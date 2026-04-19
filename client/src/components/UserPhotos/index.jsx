@@ -28,7 +28,7 @@ function UserPhotos() {
     setError(null);
 
     // Gọi backend API GET /photosOfUser/:id
-    fetchModel(`http://localhost:8081/photosOfUser/${userId}`)
+    fetchModel(`/photosOfUser/${userId}`)
       .then(({ data }) => {
         setPhotos(data);
         setLoading(false);
