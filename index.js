@@ -4,14 +4,18 @@ const cors = require("cors");
 const dbConnect = require("./db/dbConnect");
 const UserRouter = require("./routes/UserRouter");
 const PhotoRouter = require("./routes/PhotoRouter");
-const CommentRouter = require("./routes/CommentRouter");
 
 dbConnect();
 
 app.use(cors());
 app.use(express.json());
-app.use("/api/user", UserRouter);
-app.use("/api/photo", PhotoRouter);
+
+// API routes theo yêu cầu Lab 2:
+// GET /user/list           → UserRouter
+// GET /user/:id            → UserRouter
+// GET /photosOfUser/:id    → PhotoRouter
+app.use("/user", UserRouter);
+app.use("/", PhotoRouter);
 
 app.get("/", (request, response) => {
   response.send({ message: "Hello from photo-sharing app API!" });
